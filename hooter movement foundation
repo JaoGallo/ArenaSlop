@@ -1,0 +1,66 @@
+ .gitattributes                           |   9 [32m+[m
+ .gitignore                               |  14 [32m+[m
+ README.md                                |  31 [32m++[m
+ addons/.gitkeep                          |   0
+ assets/audio/music/.gitkeep              |   0
+ assets/audio/sfx/.gitkeep                |   0
+ assets/materials/.gitkeep                |   0
+ assets/models/.gitkeep                   |   0
+ assets/shaders/.gitkeep                  |   0
+ assets/textures/.gitkeep                 |   0
+ assets/vfx/.gitkeep                      |   0
+ builds/.gdignore                         |   1 [32m+[m
+ builds/web/.gitkeep                      |   0
+ core/components/.gitkeep                 |   0
+ core/components/jump_pad.gd              |  10 [32m+[m
+ core/components/jump_pad.gd.uid          |   1 [32m+[m
+ core/components/jump_pad.tscn            |  25 [32m++[m
+ core/managers/.gitkeep                   |   0
+ core/resources/.gitkeep                  |   0
+ entities/bots/.gitkeep                   |   0
+ entities/pickups/.gitkeep                |   0
+ entities/player/.gitkeep                 |   0
+ entities/player/camera_motion.gd         | 164 [32m+++++++++[m
+ entities/player/camera_motion.gd.uid     |   1 [32m+[m
+ entities/player/mantle_probe.gd          |  54 [32m+++[m
+ entities/player/mantle_probe.gd.uid      |   1 [32m+[m
+ entities/player/movement_math.gd         |  35 [32m++[m
+ entities/player/movement_math.gd.uid     |   1 [32m+[m
+ entities/player/movement_settings.gd     |  40 [32m+++[m
+ entities/player/movement_settings.gd.uid |   1 [32m+[m
+ entities/player/player.tscn              |  30 [32m++[m
+ entities/player/player_controller.gd     | 398 [32m+++++++++++++++++++++[m
+ entities/player/player_controller.gd.uid |   1 [32m+[m
+ entities/weapons/.gitkeep                |   0
+ export_presets.cfg                       |  27 [32m++[m
+ main.tscn                                |  99 [32m++++++[m
+ maps/arenas/.gitkeep                     |   0
+ maps/arenas/movement_lab.tscn            | 581 [32m+++++++++++++++++++++++++++++++[m
+ maps/source/.gitkeep                     |   0
+ networking/client/.gitkeep               |   0
+ networking/server/.gitkeep               |   0
+ networking/shared/.gitkeep               |   0
+ project.godot                            |  62 [32m++++[m
+ tests/.gitkeep                           |   0
+ tests/AUDIT_2026-12-14.md                | 121 [32m+++++++[m
+ tests/ETAPA_02_3.md                      |  16 [32m+[m
+ tests/ETAPA_02_3b.md                     |  17 [32m+[m
+ tests/ETAPA_02_4.md                      |  15 [32m+[m
+ tests/ETAPA_02_4b.md                     |   7 [32m+[m
+ tests/MOVEMENT.md                        |  22 [32m++[m
+ tests/README.md                          |  26 [32m++[m
+ tests/movement_regression.gd             | 175 [32m++++++++++[m
+ tests/movement_regression.gd.uid         |   1 [32m+[m
+ tests/movement_smoke.gd                  |  53 [32m+++[m
+ tests/movement_smoke.gd.uid              |   1 [32m+[m
+ tests/turn_speed_regression.gd           |  42 [32m+++[m
+ tests/turn_speed_regression.gd.uid       |   1 [32m+[m
+ tests/wall_mantle_regression.gd          | 112 [32m++++++[m
+ tests/wall_mantle_regression.gd.uid      |   1 [32m+[m
+ ui/hud/.gitkeep                          |   0
+ ui/hud/fps_counter.gd                    |  30 [32m++[m
+ ui/hud/fps_counter.gd.uid                |   1 [32m+[m
+ ui/hud/movement_hud.gd                   |  27 [32m++[m
+ ui/hud/movement_hud.gd.uid               |   1 [32m+[m
+ ui/menus/.gitkeep                        |   0
+ 65 files changed, 2255 insertions(+)

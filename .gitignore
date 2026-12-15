@@ -1,0 +1,14 @@
+# Godot generated files
+.godot/
+.import/
+.export/
+export_credentials.cfg
+# Local builds and diagnostics
+builds/*
+!builds/.gdignore
+!builds/web/
+builds/web/*
+!builds/web/.gitkeep
+*.log
+.DS_Store
+Thumbs.db
