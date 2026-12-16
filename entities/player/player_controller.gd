@@ -4,6 +4,7 @@ const MovementSettings = preload("res://entities/player/movement_settings.gd")
 const CameraMotion = preload("res://entities/player/camera_motion.gd")
 const MovementMath = preload("res://entities/player/movement_math.gd")
 const MantleProbe = preload("res://entities/player/mantle_probe.gd")
+const LEVEL_SELECT_SCENE := "res://ui/menus/level_select.tscn"
 const WALL_SIDE_ALIGNMENT: float = 0.8 # Within about 37 degrees of either side.
 const DODGE_ACTIONS: Array[StringName] = [&"move_forward", &"move_back", &"move_left", &"move_right"]
 const DODGE_DIRECTIONS: Array[Vector3] = [Vector3.FORWARD, Vector3.BACK, Vector3.LEFT, Vector3.RIGHT]
@@ -58,6 +59,7 @@ func _input(event: InputEvent) -> void:
     if event.is_action_pressed(&"ui_cancel"):
         Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
         last_tap.clear()
+        get_tree().call_deferred("change_scene_to_file", LEVEL_SELECT_SCENE)
     if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_B:
         camera_motion.cycle_intensity()
     if event is InputEventKey and event.pressed and not event.echo and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -105,6 +107,10 @@ func _physics_process(delta: float) -> void:
     var ground_target: float = movement.ground_speed if running else movement.walk_speed
     if not upright:
         ground_target = movement.crouch_speed
+    if not launch_pending and grounded and active and upright and wish.length_squared() > 0.01:
+        if _try_start_mantle(wish.normalized(), horizontal, true):
+            _tick_mantle(delta)
+            return
     if not jump_held:
         mantle_blocks_hop = false
     # Space + forward on a low ledge takes precedence over a regular jump.
@@ -247,11 +253,15 @@ func _wall_jump_normal(toward: Vector3) -> Vector3:
             return normal
     return Vector3.ZERO
 
-func _try_start_mantle(forward: Vector3, horizontal: Vector3) -> bool:
+func _try_start_mantle(forward: Vector3, horizontal: Vector3, auto_step_only: bool = false) -> bool:
     var plan: Dictionary = MantleProbe.find_plan(self, stance_capsule.radius, forward,
         movement.mantle_min_height, movement.mantle_max_height, movement.mantle_reach)
     if plan.is_empty():
         return false
+    if auto_step_only:
+        var obstacle: Node = plan.get("collider") as Node
+        if obstacle == null or not obstacle.is_in_group("auto_jump"):
+            return false
     mantle_active = true
     mantle_start = global_position
     mantle_raised = plan["raised"]

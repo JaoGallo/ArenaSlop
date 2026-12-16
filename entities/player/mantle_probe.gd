@@ -50,5 +50,5 @@ static func find_plan(body: CharacterBody3D, radius: float, forward: Vector3,
             continue
         if body.test_move(raised_transform, target - raised):
             continue
-        return {"raised": raised, "target": target, "height": height}
+        return {"raised": raised, "target": target, "height": height, "collider": wall["collider"]}
     return {}

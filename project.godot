@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Arena Shooter"
-run/main_scene="res://maps/arenas/movement_lab.tscn"
+run/main_scene="res://ui/menus/level_select.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [display]

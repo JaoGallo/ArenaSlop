@@ -1,4 +1,4 @@
-[gd_scene load_steps=62 format=3]
+[gd_scene load_steps=41 format=3]
 
 [ext_resource type="PackedScene" path="res://entities/player/player.tscn" id="1_player"]
 [ext_resource type="PackedScene" path="res://core/components/jump_pad.tscn" id="2_pad"]
@@ -15,6 +15,12 @@ ambient_light_energy = 0.65
 albedo_color = Color(0.13, 0.18, 0.23, 1)
 roughness = 0.9
 
+[sub_resource type="Shader" id="Shader_checker"]
+code = "shader_type spatial;\n\nvarying vec3 world_pos;\n\nvoid vertex() {\n\tworld_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;\n}\n\nvoid fragment() {\n\tvec2 grid_pos = world_pos.xz / 2.0;\n\tvec2 cell = floor(grid_pos);\n\tfloat checker = mod(cell.x + cell.y, 2.0);\n\tvec3 dark_tile = vec3(0.12, 0.17, 0.21);\n\tvec3 light_tile = vec3(0.19, 0.25, 0.29);\n\tvec2 edge = min(fract(grid_pos), 1.0 - fract(grid_pos));\n\tfloat line = 1.0 - smoothstep(0.0, 0.025, min(edge.x, edge.y));\n\tvec3 color = mix(dark_tile, light_tile, checker);\n\tALBEDO = mix(color, vec3(0.07, 0.11, 0.14), line * 0.45);\n\tROUGHNESS = 0.95;\n}\n"
+
+[sub_resource type="ShaderMaterial" id="Mat_floor_checker"]
+shader = SubResource("Shader_checker")
+
 [sub_resource type="StandardMaterial3D" id="Mat_wall"]
 albedo_color = Color(0.23, 0.29, 0.34, 1)
 roughness = 0.9
@@ -27,12 +33,8 @@ roughness = 0.9
 albedo_color = Color(0.86, 0.39, 0.1, 1)
 roughness = 0.9
 
-[sub_resource type="StandardMaterial3D" id="Mat_stripe"]
-albedo_color = Color(0.25, 0.4, 0.47, 1)
-roughness = 0.9
-
 [sub_resource type="BoxMesh" id="Mesh_Floor"]
-material = SubResource("Mat_floor")
+material = SubResource("Mat_floor_checker")
 size = Vector3(44, 1, 44)
 
 [sub_resource type="BoxShape3D" id="Shape_Floor"]
@@ -135,94 +137,6 @@ size = Vector3(2, 1.3, 2)
 
 [sub_resource type="BoxShape3D" id="Shape_StrafeBlockB"]
 size = Vector3(2, 1.3, 2)
-
-[sub_resource type="BoxMesh" id="Mesh_LineX0"]
-material = SubResource("Mat_stripe")
-size = Vector3(0.035, 0.015, 43)
-
-[sub_resource type="BoxMesh" id="Mesh_LineX1"]
-material = SubResource("Mat_stripe")
-size = Vector3(0.035, 0.015, 43)
-
-[sub_resource type="BoxMesh" id="Mesh_LineX2"]
-material = SubResource("Mat_stripe")
-size = Vector3(0.035, 0.015, 43)
-
-[sub_resource type="BoxMesh" id="Mesh_LineX3"]
-material = SubResource("Mat_stripe")
-size = Vector3(0.035, 0.015, 43)
-
-[sub_resource type="BoxMesh" id="Mesh_LineX4"]
-material = SubResource("Mat_stripe")
-size = Vector3(0.035, 0.015, 43)
-
-[sub_resource type="BoxMesh" id="Mesh_LineX5"]
-material = SubResource("Mat_stripe")
-size = Vector3(0.035, 0.015, 43)
-
-[sub_resource type="BoxMesh" id="Mesh_LineX6"]
-material = SubResource("Mat_stripe")
-size = Vector3(0.035, 0.015, 43)
-
-[sub_resource type="BoxMesh" id="Mesh_LineX7"]
-material = SubResource("Mat_stripe")
-size = Vector3(0.035, 0.015, 43)
-
-[sub_resource type="BoxMesh" id="Mesh_LineX8"]
-material = SubResource("Mat_stripe")
-size = Vector3(0.035, 0.015, 43)
-
-[sub_resource type="BoxMesh" id="Mesh_LineX9"]
-material = SubResource("Mat_stripe")
-size = Vector3(0.035, 0.015, 43)
-
-[sub_resource type="BoxMesh" id="Mesh_LineX10"]
-material = SubResource("Mat_stripe")
-size = Vector3(0.035, 0.015, 43)
-
-[sub_resource type="BoxMesh" id="Mesh_LineZ0"]
-material = SubResource("Mat_stripe")
-size = Vector3(43, 0.015, 0.035)
-
-[sub_resource type="BoxMesh" id="Mesh_LineZ1"]
-material = SubResource("Mat_stripe")
-size = Vector3(43, 0.015, 0.035)
-
-[sub_resource type="BoxMesh" id="Mesh_LineZ2"]
-material = SubResource("Mat_stripe")
-size = Vector3(43, 0.015, 0.035)
-
-[sub_resource type="BoxMesh" id="Mesh_LineZ3"]
-material = SubResource("Mat_stripe")
-size = Vector3(43, 0.015, 0.035)
-
-[sub_resource type="BoxMesh" id="Mesh_LineZ4"]
-material = SubResource("Mat_stripe")
-size = Vector3(43, 0.015, 0.035)
-
-[sub_resource type="BoxMesh" id="Mesh_LineZ5"]
-material = SubResource("Mat_stripe")
-size = Vector3(43, 0.015, 0.035)
-
-[sub_resource type="BoxMesh" id="Mesh_LineZ6"]
-material = SubResource("Mat_stripe")
-size = Vector3(43, 0.015, 0.035)
-
-[sub_resource type="BoxMesh" id="Mesh_LineZ7"]
-material = SubResource("Mat_stripe")
-size = Vector3(43, 0.015, 0.035)
-
-[sub_resource type="BoxMesh" id="Mesh_LineZ8"]
-material = SubResource("Mat_stripe")
-size = Vector3(43, 0.015, 0.035)
-
-[sub_resource type="BoxMesh" id="Mesh_LineZ9"]
-material = SubResource("Mat_stripe")
-size = Vector3(43, 0.015, 0.035)
-
-[sub_resource type="BoxMesh" id="Mesh_LineZ10"]
-material = SubResource("Mat_stripe")
-size = Vector3(43, 0.015, 0.035)
 
 [node name="MovementLab" type="Node3D"]
 
@@ -373,94 +287,6 @@ mesh = SubResource("Mesh_StrafeBlockB")
 
 [node name="Collision" type="CollisionShape3D" parent="Geometry/StrafeBlockB"]
 shape = SubResource("Shape_StrafeBlockB")
-
-[node name="LineX0" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(-20, 0.011, 0)
-mesh = SubResource("Mesh_LineX0")
-
-[node name="LineX1" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(-16, 0.011, 0)
-mesh = SubResource("Mesh_LineX1")
-
-[node name="LineX2" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(-12, 0.011, 0)
-mesh = SubResource("Mesh_LineX2")
-
-[node name="LineX3" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(-8, 0.011, 0)
-mesh = SubResource("Mesh_LineX3")
-
-[node name="LineX4" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(-4, 0.011, 0)
-mesh = SubResource("Mesh_LineX4")
-
-[node name="LineX5" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(0, 0.011, 0)
-mesh = SubResource("Mesh_LineX5")
-
-[node name="LineX6" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(4, 0.011, 0)
-mesh = SubResource("Mesh_LineX6")
-
-[node name="LineX7" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(8, 0.011, 0)
-mesh = SubResource("Mesh_LineX7")
-
-[node name="LineX8" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(12, 0.011, 0)
-mesh = SubResource("Mesh_LineX8")
-
-[node name="LineX9" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(16, 0.011, 0)
-mesh = SubResource("Mesh_LineX9")
-
-[node name="LineX10" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(20, 0.011, 0)
-mesh = SubResource("Mesh_LineX10")
-
-[node name="LineZ0" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(0, 0.011, -20)
-mesh = SubResource("Mesh_LineZ0")
-
-[node name="LineZ1" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(0, 0.011, -16)
-mesh = SubResource("Mesh_LineZ1")
-
-[node name="LineZ2" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(0, 0.011, -12)
-mesh = SubResource("Mesh_LineZ2")
-
-[node name="LineZ3" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(0, 0.011, -8)
-mesh = SubResource("Mesh_LineZ3")
-
-[node name="LineZ4" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(0, 0.011, -4)
-mesh = SubResource("Mesh_LineZ4")
-
-[node name="LineZ5" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(0, 0.011, 0)
-mesh = SubResource("Mesh_LineZ5")
-
-[node name="LineZ6" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(0, 0.011, 4)
-mesh = SubResource("Mesh_LineZ6")
-
-[node name="LineZ7" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(0, 0.011, 8)
-mesh = SubResource("Mesh_LineZ7")
-
-[node name="LineZ8" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(0, 0.011, 12)
-mesh = SubResource("Mesh_LineZ8")
-
-[node name="LineZ9" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(0, 0.011, 16)
-mesh = SubResource("Mesh_LineZ9")
-
-[node name="LineZ10" type="MeshInstance3D" parent="Geometry"]
-position = Vector3(0, 0.011, 20)
-mesh = SubResource("Mesh_LineZ10")
 
 [node name="JumpPadA" parent="." instance=ExtResource("2_pad")]
 position = Vector3(15, 0, 5)
