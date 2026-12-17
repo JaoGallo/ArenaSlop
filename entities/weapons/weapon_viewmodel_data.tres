@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="WeaponViewmodelData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/weapon_viewmodel_data.gd" id="1_data"]
+[ext_resource type="PackedScene" path="res://entities/weapons/placeholder_weapon.tscn" id="2_weapon"]
+
+[resource]
+script = ExtResource("1_data")
+weapon_model = ExtResource("2_weapon")
+configuration_id = "placeholder_rifle_boresighted"
+base_position = Vector3(0.31, -0.27, -0.65)
+base_rotation = Vector3(0.031, 0.036, 0)
+viewmodel_fov = 55.0
+near_clip = 0.02
+far_clip = 5.0
+ads_position = Vector3(0, -0.15, -0.48)
+ads_rotation = Vector3(0.017, 0, 0)
+sprint_position = Vector3(0.31, -0.27, -0.65)
+sprint_rotation = Vector3(0.031, 0.036, 0)
+crouch_position = Vector3(0.31, -0.31, -0.62)
+crouch_rotation = Vector3(0.036, 0.036, 0)
+sway_intensity = 0.8
+sway_speed = 12.0
+bob_intensity = 0.025
+bob_frequency = 1.0
+recoil_intensity = 0.35
+recoil_recovery = 9.0
+recoil_pitch = 0.1
+recoil_yaw = 0.025
+jump_motion_intensity = 0.035
+landing_motion_intensity = 0.055
+procedural_motion_enabled = true

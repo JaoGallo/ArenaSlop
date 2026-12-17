@@ -1,0 +1,88 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/weapon_viewmodel.gd" id="1_viewmodel"]
+[ext_resource type="Resource" path="res://entities/weapons/weapon_viewmodel_data.tres" id="2_data"]
+[ext_resource type="Script" path="res://entities/weapons/viewmodel_editor.gd" id="3_editor"]
+
+[node name="ViewmodelSystem" type="Node3D"]
+script = ExtResource("1_viewmodel")
+data = ExtResource("2_data")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+size = Vector2i(1280, 720)
+transparent_bg = true
+own_world_3d = true
+render_target_update_mode = 3
+
+[node name="ViewmodelCamera" type="Camera3D" parent="SubViewport"]
+current = true
+cull_mask = 524288
+fov = 55.0
+near = 0.02
+far = 5.0
+
+[node name="ViewmodelLight" type="DirectionalLight3D" parent="SubViewport"]
+rotation_degrees = Vector3(-32, -28, 0)
+light_cull_mask = 524288
+shadow_enabled = false
+
+[node name="ViewmodelRoot" type="Node3D" parent="SubViewport/ViewmodelCamera"]
+
+[node name="PoseOffset" type="Node3D" parent="SubViewport/ViewmodelCamera/ViewmodelRoot"]
+
+[node name="SwayPivot" type="Node3D" parent="SubViewport/ViewmodelCamera/ViewmodelRoot/PoseOffset"]
+
+[node name="BobPivot" type="Node3D" parent="SubViewport/ViewmodelCamera/ViewmodelRoot/PoseOffset/SwayPivot"]
+
+[node name="RecoilPivot" type="Node3D" parent="SubViewport/ViewmodelCamera/ViewmodelRoot/PoseOffset/SwayPivot/BobPivot"]
+
+[node name="WeaponAttachment" type="Node3D" parent="SubViewport/ViewmodelCamera/ViewmodelRoot/PoseOffset/SwayPivot/BobPivot/RecoilPivot"]
+
+[node name="ViewmodelLayer" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="ViewmodelTexture" type="TextureRect" parent="ViewmodelLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 0
+
+[node name="WeaponHUD" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Ammo" type="Label" parent="WeaponHUD"]
+anchors_preset = 2
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -190.0
+offset_top = 22.0
+offset_right = -24.0
+offset_bottom = 62.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "30  /  90"
+horizontal_alignment = 2
+
+[node name="EditorLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Editor" type="Control" parent="EditorLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_editor")

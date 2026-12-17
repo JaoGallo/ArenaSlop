@@ -1,26 +1,17 @@
-# Foundation acceptance test
+# Testes e validação
 
-1. Run main.tscn in the editor. Floor, orange cube, light and FPS overlay must appear.
-2. Export the Web preset and run it on localhost (HTTP, not file://).
-3. Keep the browser tab visible and focused for at least 15 seconds. Record average FPS and browser/GPU/version. Browser refresh rate and VSync can cap FPS; 59.x on a 60 Hz display is not proof of a performance failure.
-4. Open browser developer tools (F12), check the Console for errors and reload once.
-5. Check `git status` and verify `.godot` and generated builds are ignored.
-
-Target: about 60 FPS or above in the baseline. This does not establish performance of future arenas or multiplayer.
-
-## Automated checks (02.1)
-
-From the project root, using the installed Godot executable:
+Execute na raiz do projeto com Godot 4.7.2:
 
 ```powershell
-$godot = 'C:\Users\Joao Gallo\Downloads\Godot_v4.7.2-stable_win64.exe\Godot_v4.7.2-stable_win64.exe'
+$godot = 'C:\path\to\Godot_v4.7.2-stable_win64.exe'
 & $godot --headless --path . --script res://tests/movement_smoke.gd
 & $godot --headless --path . --script res://tests/movement_regression.gd
+& $godot --headless --path . --script res://tests/turn_speed_regression.gd
+& $godot --headless --path . --script res://tests/wall_mantle_regression.gd
+& $godot --headless --path . --script res://tests/viewmodel_smoke.gd
 & $godot --headless --path . --export-release Web
 ```
 
-Both suites return exit code 1 on a failed check. The original smoke suite covers movement math, input bindings, scene loading, floor, direct pad launch and respawn. The regression suite exercises actual Area3D pad triggers, vertical launches from rotated pads, duplicate impulses during ascent, air-jump availability, the speed limit, wall collision, falling respawn, camera bounds at simulated 15/30/60/144/240 FPS, intensity cycling and clearance below a low ceiling.
+Cada script automatizado retorna código 1 quando uma verificação falha. Os testes de movimento cobrem aceleração, binds, jump pads, velocidade, colisões, respawn, câmera em taxas simuladas de 15 a 240 FPS, wall jump e mantle. `viewmodel_smoke.gd` verifica o SubViewport isolado, transparência, camadas exclusivas, modelo e marcadores, ausência de colisão, projétil, cadência, munição, recarga e recoil.
 
-Headless mode cannot acquire a real pointer lock. These tests do not establish hands-on jump/dodge input, perceived camera consistency, comfort or GPU performance. The camera rate checks verify stability and bounds, not identical presentation at every FPS. Test desktop and browser controls using [MOVEMENT.md](MOVEMENT.md).
-
-See [AUDIT_2026-12-14.md](AUDIT_2026-12-14.md) for the executed checks and environment messages.
+Headless não captura o mouse nem verifica a apresentação renderizada. Após os testes, confira manualmente no desktop e no navegador: captura do cursor, visual do modelo, tiro/crosshair, ADS, pose de sprint, editor F8, salvamento/exportação e desempenho. Sirva a build Web por HTTP local, não use `file://`.

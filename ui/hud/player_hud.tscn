@@ -1,0 +1,62 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/hud/movement_hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+layer = 3
+
+[node name="MovementHUD" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_hud")
+player_path = NodePath("../..")
+
+[node name="Stats" type="Label" parent="MovementHUD"]
+anchor_right = 1.0
+offset_left = 18.0
+offset_top = 16.0
+offset_right = -18.0
+offset_bottom = 75.0
+autowrap_mode = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+text = "FPS --"
+
+[node name="Prompt" type="Label" parent="MovementHUD"]
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 18.0
+offset_top = 30.0
+offset_right = -18.0
+offset_bottom = 90.0
+autowrap_mode = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 27
+text = "CLICK TO CAPTURE MOUSE"
+horizontal_alignment = 1
+
+[node name="Help" type="Label" parent="MovementHUD"]
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 18.0
+offset_top = -90.0
+offset_right = -18.0
+offset_bottom = -10.0
+grow_vertical = 0
+autowrap_mode = 3
+mouse_filter = 2
+theme_override_font_sizes/font_size = 17
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+text = "ARENA SHOOTER  |  WASD MOVE  /  SPACE JUMP & HOP  /  DOUBLE TAP WASD: GROUND DODGE\nAIR: A/D TOWARD SIDE WALL + SPACE  /  LOW LEDGE: W + SPACE  /  C HOLD CROUCH\nCAPS RUN LOCK  /  SHIFT INVERT  /  LMB FIRE  /  RMB ADS  /  R RELOAD  /  F8 VIEWMODEL EDITOR\nT RESET  /  ESC MENU  /  B CAMERA FX"

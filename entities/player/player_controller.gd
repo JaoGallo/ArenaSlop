@@ -19,6 +19,7 @@ var stand_eye_height: float
 var crouch_requested: bool = false
 var crouch_amount: float = 0.0
 var run_locked: bool = true
+var current_sprinting: bool = false
 var previous_run_mode: bool = true
 var crouch_blocked_until_release: bool = false
 var wall_dodge_available: bool = true
@@ -54,8 +55,9 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
     # The browser only allows pointer lock after an explicit user gesture.
     if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-        if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+        if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not bool($ViewmodelSystem.get("editor_open")):
             Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+            get_viewport().set_input_as_handled()
     if event.is_action_pressed(&"ui_cancel"):
         Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
         last_tap.clear()
@@ -70,6 +72,18 @@ func _input(event: InputEvent) -> void:
         rotate_y(-event.screen_relative.x * movement.mouse_sensitivity)
         head.rotation.x = clampf(head.rotation.x - event.screen_relative.y * movement.mouse_sensitivity,
             deg_to_rad(-89.0), deg_to_rad(89.0))
+
+func _unhandled_input(event: InputEvent) -> void:
+    var fire_controller: Node = $WeaponFireController
+    var viewmodel: Node = $ViewmodelSystem
+    if event.is_action_pressed(&"fire") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+        fire_controller.call("try_fire")
+    elif event.is_action_pressed(&"aim") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+        viewmodel.call("set_ads", true)
+    elif event.is_action_released(&"aim"):
+        viewmodel.call("set_ads", false)
+    elif event.is_action_pressed(&"reload") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+        fire_controller.call("reload")
 
 func _physics_process(delta: float) -> void:
     simulation_time += delta
@@ -101,6 +115,7 @@ func _physics_process(delta: float) -> void:
     var jump_pressed: bool = active and Input.is_action_just_pressed(&"jump")
     var jump_held: bool = active and Input.is_action_pressed(&"jump")
     var running: bool = run_locked != (active and Input.is_physical_key_pressed(KEY_SHIFT))
+    current_sprinting = running and active and axes.length_squared() > 0.01
     _read_stance_input(active, grounded, running, jump_pressed)
     _update_stance(delta)
     var upright: bool = crouch_amount <= 0.001 and not crouch_requested

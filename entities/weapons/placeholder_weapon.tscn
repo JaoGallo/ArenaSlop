@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Material_weapon"]
+albedo_color = Color(0.31, 0.33, 0.35, 1)
+metallic = 0.12
+roughness = 0.78
+
+[sub_resource type="BoxMesh" id="Mesh_weapon"]
+material = SubResource("Material_weapon")
+size = Vector3(0.14, 0.13, 0.68)
+
+[sub_resource type="StandardMaterial3D" id="Material_flash"]
+albedo_color = Color(1, 0.64, 0.18, 1)
+shading_mode = 0
+emission_enabled = true
+emission = Color(1, 0.36, 0.06, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="SphereMesh" id="Mesh_flash"]
+material = SubResource("Material_flash")
+radius = 0.075
+height = 0.15
+
+[node name="PlaceholderWeapon" type="Node3D"]
+
+[node name="WeaponBody" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, -0.36)
+mesh = SubResource("Mesh_weapon")
+layers = 524288
+
+[node name="GripPoint" type="Marker3D" parent="."]
+position = Vector3(0, -0.055, -0.02)
+
+[node name="SupportPoint" type="Marker3D" parent="."]
+position = Vector3(0, 0.015, -0.34)
+
+[node name="AimPoint" type="Marker3D" parent="."]
+position = Vector3(0, 0.035, -0.42)
+
+[node name="MuzzlePoint" type="Marker3D" parent="."]
+position = Vector3(0, 0, -0.72)
+
+[node name="MuzzleFlash" type="MeshInstance3D" parent="MuzzlePoint"]
+visible = false
+mesh = SubResource("Mesh_flash")
+scale = Vector3(1.5, 1, 2.2)
+position = Vector3(0, 0, -0.07)
+layers = 524288
