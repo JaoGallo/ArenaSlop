@@ -19,6 +19,9 @@ func _run() -> void:
 	var main_camera: Camera3D = player.get_node("Head/Camera3D")
 	var viewmodel: WeaponViewmodel = player.get_node("ViewmodelSystem")
 	var fire_controller: WeaponFireController = player.get_node("WeaponFireController")
+	_check(viewmodel.weapon_catalog.size() == 10, "all ten imported weapon resources are in the selector")
+	_check(player.call("_weapon_index_for_key", KEY_1) == 0 and player.call("_weapon_index_for_key", KEY_0) == 9,
+		"number keys 1 through 0 select the complete weapon catalog")
 	var shared_hud_script: Script = player.get_node("HUD/MovementHUD").get_script()
 	_check(player.has_node("HUD/MovementHUD/Stats") and player.has_node("HUD/MovementHUD/Prompt")
 		and player.has_node("HUD/MovementHUD/Help"), "player has the shared stats, capture prompt and controls HUD")
@@ -42,18 +45,28 @@ func _run() -> void:
 		and not main_camera.get_cull_mask_value(20), "viewmodel render layer is exclusive")
 	_check(viewmodel.viewmodel_viewport.size.x > 0 and viewmodel.viewmodel_viewport.size.y > 0,
 		"SubViewport adapts to the active viewport size")
-	_check(viewmodel.weapon_root != null and viewmodel.weapon_root.name == "PlaceholderWeapon",
-		"configured 3D placeholder weapon is instantiated")
+	_check(viewmodel.weapon_root != null and viewmodel.weapon_root.name == "ActiveWeapon",
+		"configured imported weapon is instantiated")
 	var markers_present: bool = true
 	for marker_name in ["GripPoint", "SupportPoint", "AimPoint", "MuzzlePoint"]:
 		markers_present = markers_present and viewmodel.weapon_root.find_child(marker_name, true, false) is Marker3D
-	_check(markers_present, "placeholder exposes all four named markers")
+	_check(markers_present, "imported weapon exposes all four named markers")
 	var barrel_direction := -viewmodel.muzzle_marker.global_basis.z.normalized()
 	var camera_direction := -viewmodel.viewmodel_camera.global_basis.z.normalized()
 	_check(barrel_direction.angle_to(camera_direction) < deg_to_rad(0.2),
 		"weapon muzzle axis is aligned with the camera centerline")
 	_check(viewmodel.weapon_root.find_children("*", "CollisionObject3D", true, false).is_empty(),
 		"viewmodel has no physical collision")
+	var fitted_models_pass: bool = true
+	for weapon_index in range(viewmodel.weapon_catalog.size()):
+		viewmodel.select_weapon(weapon_index)
+		await process_frame
+		var adapter := viewmodel.weapon_root as ImportedWeaponAdapter
+		fitted_models_pass = fitted_models_pass and adapter != null
+		if adapter != null:
+			fitted_models_pass = fitted_models_pass and is_equal_approx(adapter.fitted_bounds.size.x * adapter.model_scale, adapter.physical_length_m)
+			fitted_models_pass = fitted_models_pass and viewmodel.muzzle_marker.position.z < 0.0
+	_check(fitted_models_pass, "all ten weapons use physical length scaling and point down local -Z")
 	_check(InputMap.has_action(&"fire") and InputMap.has_action(&"aim") and InputMap.has_action(&"reload"),
 		"fire, ADS and reload input actions are registered")
 	viewmodel.toggle_editor()

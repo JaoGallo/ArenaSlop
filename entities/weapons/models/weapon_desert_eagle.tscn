@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/imported_weapon_adapter.gd" id="1_0hvuj"]
+[ext_resource type="PackedScene" path="res://gun_models/low-poly_desert_eagle_xix.glb" id="2_8vhx3"]
+
+[node name="ImportedWeapon" type="Node3D" unique_id=1678971836]
+script = ExtResource("1_0hvuj")
+source_model = ExtResource("2_8vhx3")
+physical_length_m = 0.273
+grip_fraction = 0.23
+grip_height_fraction = 0.16
+support_fraction = 0.55

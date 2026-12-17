@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/imported_weapon_adapter.gd" id="1_kj0l2"]
+[ext_resource type="PackedScene" path="res://gun_models/low-poly_colt_m4a1.glb" id="2_crkl0"]
+
+[node name="ImportedWeapon" type="Node3D" unique_id=1486299772]
+script = ExtResource("1_kj0l2")
+source_model = ExtResource("2_crkl0")
+physical_length_m = 0.84
+grip_fraction = 0.28
+support_fraction = 0.6
+aim_fraction = 0.8

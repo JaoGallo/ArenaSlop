@@ -4,6 +4,18 @@ extends Node3D
 
 const VIEWMODEL_LAYER := 20
 const CameraMotion = preload("res://entities/player/camera_motion.gd")
+const WEAPON_CATALOG_PATHS := [
+	"res://entities/weapons/data/weapon_m4a1.tres",
+	"res://entities/weapons/data/weapon_barrett_m82.tres",
+	"res://entities/weapons/data/weapon_hk_mp5.tres",
+	"res://entities/weapons/data/weapon_spas_12.tres",
+	"res://entities/weapons/data/weapon_desert_eagle.tres",
+	"res://entities/weapons/data/weapon_colt_python.tres",
+	"res://entities/weapons/data/weapon_milkor_mgl.tres",
+	"res://entities/weapons/data/weapon_mosquefal_m968.tres",
+	"res://entities/weapons/data/weapon_rpg_7.tres",
+	"res://entities/weapons/data/weapon_msbs_grot_bayonet.tres",
+]
 
 @export var data: WeaponViewmodelData
 
@@ -17,12 +29,16 @@ const CameraMotion = preload("res://entities/player/camera_motion.gd")
 @onready var display: TextureRect = $ViewmodelLayer/ViewmodelTexture
 @onready var editor: ViewmodelEditor = $EditorLayer/Editor
 @onready var ammo_label: Label = $WeaponHUD/Ammo
+@onready var weapon_name_label: Label = $WeaponHUD/WeaponName
+@onready var weapon_hud_layer: CanvasLayer = $WeaponHUD
 
 var player: CharacterBody3D
 var fire_controller: WeaponFireController
 var main_camera: Camera3D
 var movement_camera: CameraMotion
 var weapon_root: Node3D
+var weapon_catalog: Array[WeaponViewmodelData] = []
+var active_weapon_index: int = 0
 var muzzle_marker: Marker3D
 var muzzle_flash: MeshInstance3D
 var debug_markers: Array[MeshInstance3D] = []
@@ -36,9 +52,14 @@ var landing_offset: float = 0.0
 var was_grounded: bool = false
 var previous_camera_cull_mask: int = 0
 var size_signal_connected: bool = false
+var weapon_selector_root: Control
+var weapon_selector_items: Array[PanelContainer] = []
+var weapon_selector_index: int = 0
 
 func _ready() -> void:
 	player = get_parent() as CharacterBody3D
+	_load_weapon_catalog()
+	_build_weapon_selector()
 	fire_controller = player.get_node_or_null("WeaponFireController") as WeaponFireController
 	main_camera = player.get_node("Head/Camera3D") as Camera3D
 	movement_camera = main_camera as CameraMotion
@@ -61,6 +82,7 @@ func _ready() -> void:
 	pose_offset.rotation = Vector3(deg_to_rad(data.base_rotation.x), deg_to_rad(data.base_rotation.y), deg_to_rad(data.base_rotation.z))
 	_spawn_weapon_model()
 	_configure_editor()
+	_update_weapon_name()
 	was_grounded = player.is_on_floor()
 	_sync_camera()
 
@@ -95,6 +117,139 @@ func _load_saved_configuration() -> void:
 		viewmodel_camera.near = data.near_clip
 		viewmodel_camera.far = data.far_clip
 
+func _load_weapon_catalog() -> void:
+	for resource_path in WEAPON_CATALOG_PATHS:
+		var weapon_data := load(resource_path) as WeaponViewmodelData
+		if weapon_data != null:
+			weapon_catalog.append(weapon_data)
+	if weapon_catalog.is_empty() and data != null:
+		weapon_catalog.append(data)
+	if weapon_catalog.is_empty():
+		return
+	if data == null:
+		data = weapon_catalog[0]
+	for index in range(weapon_catalog.size()):
+		if weapon_catalog[index].configuration_id == data.configuration_id:
+			active_weapon_index = index
+			data = weapon_catalog[index]
+			return
+
+func select_weapon(index: int) -> void:
+	if index < 0 or index >= weapon_catalog.size():
+		return
+	if index == active_weapon_index and is_instance_valid(weapon_root):
+		return
+	active_weapon_index = index
+	data = weapon_catalog[index]
+	_load_saved_configuration()
+	viewmodel_camera.fov = data.viewmodel_fov
+	viewmodel_camera.near = data.near_clip
+	viewmodel_camera.far = data.far_clip
+	pose_offset.position = data.base_position
+	pose_offset.rotation = Vector3(deg_to_rad(data.base_rotation.x), deg_to_rad(data.base_rotation.y), deg_to_rad(data.base_rotation.z))
+	aiming_down_sights = false
+	if is_instance_valid(weapon_root):
+		weapon_root.free()
+	weapon_root = null
+	muzzle_marker = null
+	muzzle_flash = null
+	debug_markers.clear()
+	_spawn_weapon_model()
+	if editor_open:
+		editor.configure(data)
+	_update_weapon_name()
+	set_weapon_selector_index(index)
+
+func get_weapon_count() -> int:
+	return weapon_catalog.size()
+
+func set_weapon_selector_active(active: bool) -> void:
+	if weapon_selector_root != null:
+		weapon_selector_root.visible = active
+	weapon_hud_layer.visible = not active
+
+func set_weapon_selector_index(index: int) -> void:
+	if index < 0 or index >= weapon_selector_items.size():
+		return
+	weapon_selector_index = index
+	for item_index in range(weapon_selector_items.size()):
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color(0.10, 0.16, 0.22, 0.96) if item_index == index else Color(0.025, 0.04, 0.06, 0.92)
+		style.border_color = Color(0.45, 0.85, 1.0, 1.0) if item_index == index else Color(0.22, 0.32, 0.40, 0.9)
+		style.set_border_width_all(2 if item_index == index else 1)
+		style.set_corner_radius_all(5)
+		weapon_selector_items[item_index].add_theme_stylebox_override("panel", style)
+
+func _build_weapon_selector() -> void:
+	var selector_layer := CanvasLayer.new()
+	selector_layer.name = "WeaponSelectorLayer"
+	selector_layer.layer = 11
+	add_child(selector_layer)
+	weapon_selector_root = Control.new()
+	weapon_selector_root.name = "WeaponSelector"
+	weapon_selector_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	weapon_selector_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	weapon_selector_root.visible = false
+	selector_layer.add_child(weapon_selector_root)
+	var panel := PanelContainer.new()
+	panel.name = "WeaponSelectorPanel"
+	panel.anchor_left = 0.03
+	panel.anchor_right = 0.97
+	panel.anchor_top = 1.0
+	panel.anchor_bottom = 1.0
+	panel.offset_top = -142.0
+	panel.offset_bottom = -18.0
+	panel.add_theme_stylebox_override("panel", _weapon_selector_panel_style())
+	weapon_selector_root.add_child(panel)
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 7)
+	panel.add_child(layout)
+	var title := Label.new()
+	title.text = "SEGURE Q  •  A / D PARA ESCOLHER  •  SOLTE Q PARA EQUIPAR"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 15)
+	layout.add_child(title)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	layout.add_child(row)
+	for index in range(weapon_catalog.size()):
+		var item := PanelContainer.new()
+		item.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		item.custom_minimum_size = Vector2(0.0, 72.0)
+		item.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(item)
+		var labels := VBoxContainer.new()
+		labels.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		labels.alignment = BoxContainer.ALIGNMENT_CENTER
+		item.add_child(labels)
+		var number := Label.new()
+		number.text = str(index + 1 if index < 9 else 0)
+		number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		number.add_theme_color_override("font_color", Color(0.45, 0.85, 1.0))
+		number.add_theme_font_size_override("font_size", 12)
+		labels.add_child(number)
+		var name_label := Label.new()
+		name_label.text = weapon_catalog[index].display_name
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		name_label.add_theme_font_size_override("font_size", 11)
+		labels.add_child(name_label)
+		weapon_selector_items.append(item)
+	set_weapon_selector_index(active_weapon_index)
+
+func _weapon_selector_panel_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.015, 0.025, 0.04, 0.94)
+	style.border_color = Color(0.28, 0.60, 0.76, 0.95)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(8)
+	style.content_margin_left = 10.0
+	style.content_margin_right = 10.0
+	style.content_margin_top = 7.0
+	style.content_margin_bottom = 7.0
+	return style
+
 func _spawn_weapon_model() -> void:
 	if data.weapon_model == null:
 		push_warning("WeaponViewmodelData has no weapon_model; the viewmodel will be empty.")
@@ -103,7 +258,7 @@ func _spawn_weapon_model() -> void:
 	if weapon_root == null:
 		push_error("The configured viewmodel scene must have a Node3D root.")
 		return
-	weapon_root.name = "PlaceholderWeapon"
+	weapon_root.name = "ActiveWeapon"
 	weapon_attachment.add_child(weapon_root)
 	_set_render_layer_recursive(weapon_root)
 	muzzle_marker = weapon_root.find_child("MuzzlePoint", true, false) as Marker3D
@@ -178,6 +333,16 @@ func _update_pose(delta: float) -> void:
 	if aiming_down_sights:
 		target_position = data.ads_position
 		target_rotation = data.ads_rotation
+	# In the editor, choosing Sprint or ADS previews that pose immediately,
+	# without requiring the player to start running or aim in the game.
+	if editor_open and editor.pose_selector != null:
+		match editor.pose_selector.selected:
+			1:
+				target_position = data.sprint_position
+				target_rotation = data.sprint_rotation
+			2:
+				target_position = data.ads_position
+				target_rotation = data.ads_rotation
 	var response := 1.0 - exp(-maxf(data.sway_speed, 0.1) * delta)
 	pose_offset.position = pose_offset.position.lerp(target_position, response)
 	pose_offset.rotation = pose_offset.rotation.lerp(Vector3(deg_to_rad(target_rotation.x), deg_to_rad(target_rotation.y), deg_to_rad(target_rotation.z)), response)
@@ -258,6 +423,13 @@ func _keep_viewmodel_visible() -> void:
 	# Hiding the whole overlay on a single camera-to-muzzle hit made it disappear
 	# whenever the player stood close to a wall or other solid object.
 	display.visible = true
+
+func _update_weapon_name() -> void:
+	if weapon_catalog.is_empty():
+		weapon_name_label.text = data.display_name
+		return
+	var slot := active_weapon_index + 1 if active_weapon_index < 9 else 0
+	weapon_name_label.text = "%s  [%d]" % [data.display_name, slot]
 
 func _update_ammo_display() -> void:
 	if fire_controller == null:

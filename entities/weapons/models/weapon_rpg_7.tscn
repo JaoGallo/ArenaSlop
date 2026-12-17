@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/imported_weapon_adapter.gd" id="1_akefq"]
+[ext_resource type="PackedScene" path="res://gun_models/low-poly_rpg-7.glb" id="2_ne5wy"]
+
+[node name="ImportedWeapon" type="Node3D" unique_id=841497458]
+script = ExtResource("1_akefq")
+source_model = ExtResource("2_ne5wy")
+physical_length_m = 0.95
+muzzle_on_positive_x = -1.0
+grip_fraction = 0.68
+grip_height_fraction = 0.24
+support_fraction = 0.48
+aim_fraction = 0.82

@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/imported_weapon_adapter.gd" id="1_utheh"]
+[ext_resource type="PackedScene" path="res://gun_models/low-poly_mosquefal_m968.glb" id="2_r8qlq"]
+
+[node name="ImportedWeapon" type="Node3D" unique_id=1004353455]
+script = ExtResource("1_utheh")
+source_model = ExtResource("2_r8qlq")
+physical_length_m = 1.18
+grip_fraction = 0.29
+grip_height_fraction = 0.24
+support_fraction = 0.6
+aim_fraction = 0.81

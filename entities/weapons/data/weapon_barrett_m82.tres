@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponViewmodelData" format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/weapon_viewmodel_data.gd" id="1_vpvti"]
+[ext_resource type="PackedScene" path="res://entities/weapons/models/weapon_barrett_m82.tscn" id="2_8ko8e"]
+
+[resource]
+script = ExtResource("1_vpvti")
+weapon_model = ExtResource("2_8ko8e")
+configuration_id = "weapon_barrett_m82"
+display_name = "Barrett M82"
+viewmodel_fov = 35.0
+sway_intensity = 0.8
+bob_intensity = 0.025
+recoil_intensity = 0.35
+base_position = Vector3(0.15, -0.25, -0.5)
+base_rotation = Vector3(0, 0, 0)
+ads_position = Vector3(0, -0.18, -0.82)
+ads_rotation = Vector3(0.011481094, 4.664619e-09, 0)
+sprint_position = Vector3(0.3, -0.365, -0.905)
+sprint_rotation = Vector3(0.02988726, 0.034506384, 0)
+crouch_position = Vector3(0.3, -0.38, -0.925)
+crouch_rotation = Vector3(0.02988726, 0.034506384, 0)

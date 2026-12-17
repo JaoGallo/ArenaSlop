@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponViewmodelData" format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/weapon_viewmodel_data.gd" id="1_g5al8"]
+[ext_resource type="PackedScene" path="res://entities/weapons/models/weapon_rpg_7.tscn" id="2_bqcwn"]
+
+[resource]
+script = ExtResource("1_g5al8")
+weapon_model = ExtResource("2_bqcwn")
+configuration_id = "weapon_rpg_7"
+display_name = "RPG-7"
+viewmodel_fov = 35.0
+sway_intensity = 0.8
+bob_intensity = 0.025
+recoil_intensity = 0.35
+base_position = Vector3(0.15, -0.25, -0.5)
+base_rotation = Vector3(0, 0, 0)
+ads_position = Vector3(0, -0.18, -0.6)
+ads_rotation = Vector3(0.015570443, 3.2438692e-09, 0)
+sprint_position = Vector3(0.3, -0.35500002, -0.645)
+sprint_rotation = Vector3(0.032807376, 0.034468878, 0)
+crouch_position = Vector3(0.3, -0.37, -0.665)
+crouch_rotation = Vector3(0.032807376, 0.034468878, 0)

@@ -4,6 +4,7 @@ extends Resource
 
 @export var weapon_model: PackedScene
 @export var configuration_id: String = "placeholder_rifle"
+@export var display_name: String = "Placeholder Rifle"
 @export var base_position: Vector3 = Vector3(0.31, -0.27, -0.65)
 @export var base_rotation: Vector3 = Vector3(0.031, 0.036, 0.0)
 @export_range(1.0, 140.0, 0.1) var viewmodel_fov: float = 55.0

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponViewmodelData" format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/weapon_viewmodel_data.gd" id="1_1q4u2"]
+[ext_resource type="PackedScene" path="res://entities/weapons/models/weapon_milkor_mgl.tscn" id="2_ui1wp"]
+
+[resource]
+script = ExtResource("1_1q4u2")
+weapon_model = ExtResource("2_ui1wp")
+configuration_id = "weapon_milkor_mgl"
+display_name = "Milkor MGL"
+viewmodel_fov = 35.0
+sway_intensity = 0.8
+bob_intensity = 0.025
+recoil_intensity = 0.35
+base_position = Vector3(0.15, -0.25, -0.5)
+base_rotation = Vector3(0, 0, 0)
+ads_position = Vector3(0, -0.18, -0.57)
+ads_rotation = Vector3(0.011985569, -2.414383e-09, 0)
+sprint_position = Vector3(0.3, -0.35500002, -0.60499996)
+sprint_rotation = Vector3(0.029214606, 0.03445471, 0)
+crouch_position = Vector3(0.3, -0.37, -0.625)
+crouch_rotation = Vector3(0.029214606, 0.03445471, 0)

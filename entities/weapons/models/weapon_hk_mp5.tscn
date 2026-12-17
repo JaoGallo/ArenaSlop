@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/imported_weapon_adapter.gd" id="1_xmdyx"]
+[ext_resource type="PackedScene" path="res://gun_models/low-poly_hk_mp5.glb" id="2_edwjl"]
+
+[node name="ImportedWeapon" type="Node3D" unique_id=1357262518]
+script = ExtResource("1_xmdyx")
+source_model = ExtResource("2_edwjl")
+physical_length_m = 0.68
+grip_height_fraction = 0.24
+support_fraction = 0.6
+aim_fraction = 0.81

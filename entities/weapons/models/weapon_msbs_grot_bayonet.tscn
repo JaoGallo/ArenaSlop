@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/imported_weapon_adapter.gd" id="1_lum4f"]
+[ext_resource type="PackedScene" path="res://gun_models/low-poly_msbs_grot_bayonet.glb" id="2_vy607"]
+
+[node name="ImportedWeapon" type="Node3D" unique_id=1833362926]
+script = ExtResource("1_lum4f")
+source_model = ExtResource("2_vy607")
+physical_length_m = 0.4
+grip_fraction = 0.18
+grip_height_fraction = 0.3
+support_fraction = 0.6
+aim_fraction = 0.8

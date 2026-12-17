@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/imported_weapon_adapter.gd" id="1_hqy14"]
+[ext_resource type="PackedScene" path="res://gun_models/low-poly_milkor_mgl.glb" id="2_1od76"]
+
+[node name="ImportedWeapon" type="Node3D" unique_id=1908991878]
+script = ExtResource("1_hqy14")
+source_model = ExtResource("2_1od76")
+physical_length_m = 0.74
+grip_fraction = 0.35
+grip_height_fraction = 0.22
+support_fraction = 0.64
+aim_fraction = 0.8

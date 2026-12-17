@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponViewmodelData" format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/weapon_viewmodel_data.gd" id="1_4ju1w"]
+[ext_resource type="PackedScene" path="res://entities/weapons/models/weapon_desert_eagle.tscn" id="2_opwn2"]
+
+[resource]
+script = ExtResource("1_4ju1w")
+weapon_model = ExtResource("2_opwn2")
+configuration_id = "weapon_desert_eagle"
+display_name = "Desert Eagle XIX"
+viewmodel_fov = 35.0
+sway_intensity = 0.8
+bob_intensity = 0.025
+recoil_intensity = 0.35
+base_position = Vector3(0.15, -0.25, -0.5)
+base_rotation = Vector3(0, 0, 0)
+ads_position = Vector3(0, -0.18, -0.42)
+ads_rotation = Vector3(0.014101611, -1.0542615e-09, 0)
+sprint_position = Vector3(0.3, -0.345, -0.425)
+sprint_rotation = Vector3(0.030167086, 0.03442361, 0)
+crouch_position = Vector3(0.3, -0.35999998, -0.44500002)
+crouch_rotation = Vector3(0.030167086, 0.03442361, 0)

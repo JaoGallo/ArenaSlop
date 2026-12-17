@@ -6,6 +6,7 @@ signal markers_toggled(enabled: bool)
 signal procedures_toggled(enabled: bool)
 
 var data: WeaponViewmodelData
+var default_data: WeaponViewmodelData
 var pose_selector: OptionButton
 var position_fields: Array[SpinBox] = []
 var rotation_fields: Array[SpinBox] = []
@@ -20,10 +21,13 @@ var grid_enabled: bool = false
 
 func configure(viewmodel_data: WeaponViewmodelData) -> void:
 	data = viewmodel_data
+	default_data = viewmodel_data.duplicate(true) as WeaponViewmodelData
 	_build_interface()
 	visible = false
 
 func _build_interface() -> void:
+	for child in get_children():
+		child.free()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var panel := PanelContainer.new()
@@ -126,6 +130,7 @@ func _add_spin_row(parent: VBoxContainer, label_text: String, minimum: float, ma
 func _refresh_pose_fields(index: int) -> void:
 	if data == null:
 		return
+	pose_selector.select(index)
 	var pose_position := _pose_position(index)
 	var pose_rotation := _pose_rotation(index)
 	for axis in range(3):
@@ -193,7 +198,7 @@ func _on_grid_changed(enabled: bool) -> void:
 	queue_redraw()
 
 func _restore_defaults() -> void:
-	var defaults := WeaponViewmodelData.new()
+	var defaults := default_data
 	var model := data.weapon_model
 	for property in ["base_position", "base_rotation", "viewmodel_fov", "near_clip", "far_clip",
 			"ads_position", "ads_rotation", "sprint_position", "sprint_rotation", "crouch_position", "crouch_rotation",

@@ -42,6 +42,8 @@ var dodge_available: bool = true
 var launch_pending: bool = false
 var launch_velocity: Vector3 = Vector3.ZERO
 var last_move: String = "READY"
+var weapon_selector_active: bool = false
+var pending_weapon_index: int = 0
 
 func _ready() -> void:
     # Duplicate the shape so one player's stance cannot resize other players.
@@ -53,6 +55,41 @@ func _ready() -> void:
     spawn_yaw = rotation.y
 
 func _input(event: InputEvent) -> void:
+    var viewmodel: Node = $ViewmodelSystem
+    if event is InputEventKey:
+        var keycode: int = event.physical_keycode if event.physical_keycode != KEY_NONE else event.keycode
+        if keycode == KEY_Q and not bool(viewmodel.get("editor_open")):
+            if event.pressed and not weapon_selector_active:
+                _begin_weapon_selection(viewmodel)
+            elif not event.pressed and weapon_selector_active:
+                _finish_weapon_selection(viewmodel)
+            get_viewport().set_input_as_handled()
+            return
+        if weapon_selector_active and event.pressed:
+            if keycode == KEY_A:
+                _step_weapon_selection(viewmodel, -1)
+                get_viewport().set_input_as_handled()
+                return
+            if keycode == KEY_D:
+                _step_weapon_selection(viewmodel, 1)
+                get_viewport().set_input_as_handled()
+                return
+    if weapon_selector_active:
+        return
+    if not bool(viewmodel.get("editor_open")):
+        if (event is InputEventMouseButton and event.pressed
+                and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]):
+            _cycle_weapon(1 if event.button_index == MOUSE_BUTTON_WHEEL_UP else -1)
+            get_viewport().set_input_as_handled()
+            return
+        if event is InputEventKey and event.pressed and not event.echo:
+            var weapon_index := _weapon_index_for_key(event.physical_keycode)
+            if weapon_index < 0:
+                weapon_index = _weapon_index_for_key(event.keycode)
+            if weapon_index >= 0:
+                viewmodel.call("select_weapon", weapon_index)
+                get_viewport().set_input_as_handled()
+                return
     # The browser only allows pointer lock after an explicit user gesture.
     if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
         if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and not bool($ViewmodelSystem.get("editor_open")):
@@ -74,6 +111,8 @@ func _input(event: InputEvent) -> void:
             deg_to_rad(-89.0), deg_to_rad(89.0))
 
 func _unhandled_input(event: InputEvent) -> void:
+    if weapon_selector_active:
+        return
     var fire_controller: Node = $WeaponFireController
     var viewmodel: Node = $ViewmodelSystem
     if event.is_action_pressed(&"fire") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -84,6 +123,48 @@ func _unhandled_input(event: InputEvent) -> void:
         viewmodel.call("set_ads", false)
     elif event.is_action_pressed(&"reload") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
         fire_controller.call("reload")
+
+func _weapon_index_for_key(keycode: int) -> int:
+    match keycode:
+        KEY_1, KEY_KP_1: return 0
+        KEY_2, KEY_KP_2: return 1
+        KEY_3, KEY_KP_3: return 2
+        KEY_4, KEY_KP_4: return 3
+        KEY_5, KEY_KP_5: return 4
+        KEY_6, KEY_KP_6: return 5
+        KEY_7, KEY_KP_7: return 6
+        KEY_8, KEY_KP_8: return 7
+        KEY_9, KEY_KP_9: return 8
+        KEY_0, KEY_KP_0: return 9
+        _: return -1
+
+func _cycle_weapon(direction: int) -> void:
+    var viewmodel: Node = $ViewmodelSystem
+    var weapon_count := int(viewmodel.get("weapon_catalog").size())
+    if weapon_count == 0:
+        return
+    var active_index := int(viewmodel.get("active_weapon_index"))
+    viewmodel.call("select_weapon", posmod(active_index + direction, weapon_count))
+
+func _begin_weapon_selection(viewmodel: Node) -> void:
+    weapon_selector_active = true
+    pending_weapon_index = int(viewmodel.get("active_weapon_index"))
+    $HUD.visible = false
+    viewmodel.call("set_weapon_selector_active", true)
+    viewmodel.call("set_weapon_selector_index", pending_weapon_index)
+
+func _step_weapon_selection(viewmodel: Node, direction: int) -> void:
+    var weapon_count := int(viewmodel.call("get_weapon_count"))
+    if weapon_count <= 0:
+        return
+    pending_weapon_index = posmod(pending_weapon_index + direction, weapon_count)
+    viewmodel.call("set_weapon_selector_index", pending_weapon_index)
+
+func _finish_weapon_selection(viewmodel: Node) -> void:
+    viewmodel.call("select_weapon", pending_weapon_index)
+    weapon_selector_active = false
+    viewmodel.call("set_weapon_selector_active", false)
+    $HUD.visible = true
 
 func _physics_process(delta: float) -> void:
     simulation_time += delta
@@ -109,14 +190,15 @@ func _physics_process(delta: float) -> void:
         dodge_available = true
         wall_dodge_available = true
         wall_jump_push_left = 0.0
-    var axes: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back") if active else Vector2.ZERO
+    var gameplay_input_active: bool = active and not weapon_selector_active
+    var axes: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_forward", &"move_back") if gameplay_input_active else Vector2.ZERO
     var wish: Vector3 = (transform.basis * Vector3(axes.x, 0.0, axes.y)).normalized()
     var horizontal := Vector3(velocity.x, 0.0, velocity.z)
-    var jump_pressed: bool = active and Input.is_action_just_pressed(&"jump")
-    var jump_held: bool = active and Input.is_action_pressed(&"jump")
+    var jump_pressed: bool = gameplay_input_active and Input.is_action_just_pressed(&"jump")
+    var jump_held: bool = gameplay_input_active and Input.is_action_pressed(&"jump")
     var running: bool = run_locked != (active and Input.is_physical_key_pressed(KEY_SHIFT))
     current_sprinting = running and active and axes.length_squared() > 0.01
-    _read_stance_input(active, grounded, running, jump_pressed)
+    _read_stance_input(gameplay_input_active, grounded, running, jump_pressed)
     _update_stance(delta)
     var upright: bool = crouch_amount <= 0.001 and not crouch_requested
     var ground_target: float = movement.ground_speed if running else movement.walk_speed
@@ -136,7 +218,7 @@ func _physics_process(delta: float) -> void:
             _tick_mantle(delta)
             return
     var ground_jump: bool = grounded and upright and (jump_pressed or (movement.auto_bunny_hop and jump_held and not mantle_blocks_hop))
-    var dodge: Vector3 = _read_dodge(grounded) if active and upright else Vector3.ZERO
+    var dodge: Vector3 = _read_dodge(grounded) if gameplay_input_active and upright else Vector3.ZERO
     var wall_jump: Vector3 = Vector3.ZERO
     if not launch_pending and not grounded and upright and jump_pressed and wall_dodge_available:
         wall_jump = _read_wall_jump(wish)

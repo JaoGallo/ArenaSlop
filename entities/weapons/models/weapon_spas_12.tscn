@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/imported_weapon_adapter.gd" id="1_0inqi"]
+[ext_resource type="PackedScene" path="res://gun_models/low-poly_franchi_spas_12.glb" id="2_bcgou"]
+
+[node name="ImportedWeapon" type="Node3D" unique_id=1507753840]
+script = ExtResource("1_0inqi")
+source_model = ExtResource("2_bcgou")
+physical_length_m = 1.04
+grip_fraction = 0.34
+grip_height_fraction = 0.24
+support_fraction = 0.62
+aim_fraction = 0.82

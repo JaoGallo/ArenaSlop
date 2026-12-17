@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponViewmodelData" format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/weapon_viewmodel_data.gd" id="1_3ukk2"]
+[ext_resource type="PackedScene" path="res://entities/weapons/models/weapon_mosquefal_m968.tscn" id="2_6g6vu"]
+
+[resource]
+script = ExtResource("1_3ukk2")
+weapon_model = ExtResource("2_6g6vu")
+configuration_id = "weapon_mosquefal_m968"
+display_name = "Mosquefal M968"
+viewmodel_fov = 35.0
+sway_intensity = 0.8
+bob_intensity = 0.025
+recoil_intensity = 0.35
+base_position = Vector3(0.15, -0.25, -0.5)
+base_rotation = Vector3(0, 0, 0)
+ads_position = Vector3(0, -0.17, -0.68)
+ads_rotation = Vector3(0.013099481, -4.209281e-09, 0)
+sprint_position = Vector3(0.3, -0.335, -0.74499995)
+sprint_rotation = Vector3(0.029197002, 0.034489054, 0)
+crouch_position = Vector3(0.3, -0.35, -0.765)
+crouch_rotation = Vector3(0.029197002, 0.034489054, 0)

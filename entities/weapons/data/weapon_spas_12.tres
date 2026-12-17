@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponViewmodelData" format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/weapon_viewmodel_data.gd" id="1_sr2jn"]
+[ext_resource type="PackedScene" path="res://entities/weapons/models/weapon_spas_12.tscn" id="2_t8vd2"]
+
+[resource]
+script = ExtResource("1_sr2jn")
+weapon_model = ExtResource("2_t8vd2")
+configuration_id = "weapon_spas_12"
+display_name = "Franchi SPAS-12"
+viewmodel_fov = 35.0
+sway_intensity = 0.8
+bob_intensity = 0.025
+recoil_intensity = 0.35
+base_position = Vector3(0.15, -0.25, -0.5)
+base_rotation = Vector3(0, 0, 0)
+ads_position = Vector3(0, -0.16, -0.6)
+ads_rotation = Vector3(0.012397217, -3.4470162e-09, 0)
+sprint_position = Vector3(0.31, -0.315, -0.645)
+sprint_rotation = Vector3(0.027336927, 0.03562072, 0)
+crouch_position = Vector3(0.31, -0.32999998, -0.665)
+crouch_rotation = Vector3(0.027336927, 0.03562072, 0)

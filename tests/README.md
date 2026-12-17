@@ -12,6 +12,6 @@ $godot = 'C:\path\to\Godot_v4.7.2-stable_win64.exe'
 & $godot --headless --path . --export-release Web
 ```
 
-Cada script automatizado retorna código 1 quando uma verificação falha. Os testes de movimento cobrem aceleração, binds, jump pads, velocidade, colisões, respawn, câmera em taxas simuladas de 15 a 240 FPS, wall jump e mantle. `viewmodel_smoke.gd` verifica o SubViewport isolado, transparência, camadas exclusivas, modelo e marcadores, ausência de colisão, projétil, cadência, munição, recarga e recoil.
+Cada script automatizado retorna código 1 quando uma verificação falha. Os testes de movimento cobrem aceleração, binds, jump pads, velocidade, colisões, respawn, câmera em taxas simuladas de 15 a 240 FPS, wall jump e mantle. `viewmodel_smoke.gd` verifica o HUD comum, catálogo de dez armas, normalização de comprimento, direção do cano, SubViewport isolado, camadas, marcadores, projétil, cadência, munição, recarga e recoil.
 
 Headless não captura o mouse nem verifica a apresentação renderizada. Após os testes, confira manualmente no desktop e no navegador: captura do cursor, visual do modelo, tiro/crosshair, ADS, pose de sprint, editor F8, salvamento/exportação e desempenho. Sirva a build Web por HTTP local, não use `file://`.

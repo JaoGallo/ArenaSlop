@@ -1,8 +1,13 @@
 [gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://entities/weapons/weapon_viewmodel.gd" id="1_viewmodel"]
-[ext_resource type="Resource" path="res://entities/weapons/weapon_viewmodel_data.tres" id="2_data"]
+[ext_resource type="Resource" path="res://entities/weapons/data/weapon_m4a1.tres" id="2_data"]
 [ext_resource type="Script" path="res://entities/weapons/viewmodel_editor.gd" id="3_editor"]
+
+[sub_resource type="Environment" id="ViewmodelEnvironment"]
+ambient_light_source = 2
+ambient_light_color = Color(0.82, 0.88, 1, 1)
+ambient_light_energy = 1.1
 
 [node name="ViewmodelSystem" type="Node3D"]
 script = ExtResource("1_viewmodel")
@@ -21,9 +26,12 @@ fov = 55.0
 near = 0.02
 far = 5.0
 
+[node name="ViewmodelEnvironment" type="WorldEnvironment" parent="SubViewport"]
+environment = SubResource("ViewmodelEnvironment")
+
 [node name="ViewmodelLight" type="DirectionalLight3D" parent="SubViewport"]
 rotation_degrees = Vector3(-32, -28, 0)
-light_cull_mask = 524288
+light_energy = 1.6
 shadow_enabled = false
 
 [node name="ViewmodelRoot" type="Node3D" parent="SubViewport/ViewmodelCamera"]
@@ -55,14 +63,32 @@ stretch_mode = 0
 [node name="WeaponHUD" type="CanvasLayer" parent="."]
 layer = 2
 
+[node name="WeaponName" type="Label" parent="WeaponHUD"]
+anchors_preset = 2
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -280.0
+offset_top = 14.0
+offset_right = -24.0
+offset_bottom = 39.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.86, 0.94, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 17
+text = "Colt M4A1 [1]"
+horizontal_alignment = 2
+
 [node name="Ammo" type="Label" parent="WeaponHUD"]
 anchors_preset = 2
 anchor_left = 1.0
 anchor_right = 1.0
 offset_left = -190.0
-offset_top = 22.0
+offset_top = 42.0
 offset_right = -24.0
-offset_bottom = 62.0
+offset_bottom = 78.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2

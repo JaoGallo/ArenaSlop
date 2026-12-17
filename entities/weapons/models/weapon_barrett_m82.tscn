@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/imported_weapon_adapter.gd" id="1_ngufp"]
+[ext_resource type="PackedScene" path="res://gun_models/low-poly_barrett_m82.glb" id="2_ccmsw"]
+
+[node name="ImportedWeapon" type="Node3D" unique_id=927722503]
+script = ExtResource("1_ngufp")
+source_model = ExtResource("2_ccmsw")
+physical_length_m = 1.45
+muzzle_on_positive_x = -1.0
+grip_fraction = 0.64
+grip_height_fraction = 0.26
+support_fraction = 0.46
+aim_fraction = 0.83

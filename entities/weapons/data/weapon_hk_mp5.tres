@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponViewmodelData" format=3]
+
+[ext_resource type="Script" path="res://entities/weapons/weapon_viewmodel_data.gd" id="1_ocb1s"]
+[ext_resource type="PackedScene" path="res://entities/weapons/models/weapon_hk_mp5.tscn" id="2_adcs8"]
+
+[resource]
+script = ExtResource("1_ocb1s")
+weapon_model = ExtResource("2_adcs8")
+configuration_id = "weapon_hk_mp5"
+display_name = "HK MP5"
+viewmodel_fov = 35.0
+sway_intensity = 0.8
+bob_intensity = 0.025
+recoil_intensity = 0.35
+base_position = Vector3(0.15, -0.25, -0.5)
+base_rotation = Vector3(0, 0, 0)
+ads_position = Vector3(0, -0.15, -0.51)
+ads_rotation = Vector3(0.007149423, -2.3889744e-09, 0)
+sprint_position = Vector3(0.31, -0.305, -0.54499996)
+sprint_rotation = Vector3(0.022078857, 0.03559856, 0)
+crouch_position = Vector3(0.31, -0.32, -0.565)
+crouch_rotation = Vector3(0.022078857, 0.03559856, 0)
